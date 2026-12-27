@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-emerald-accent: #059669;
+}
+
+:root {
+  /* Day Mode — Cool slate canvas with crisp white elevated surfaces */
+  --bg-canvas: #E9ECEF;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #DCE1E6;
+  --bg-nav: rgba(233, 236, 239, 0.94);
+  --bg-footer: #DFE4E9;
+  --bg-row-hover: rgba(15, 23, 42, 0.045);
+
+  --border-hairline: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.28);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  /* Unified Emerald Accent */
+  --accent: #047857;
+  --accent-solid: #059669;
+  --accent-hover: #047857;
+  --accent-ink: #FFFFFF;
+}
+
+.dark {
+  /* Night Mode — Deep slate canvas with distinct elevated slate surfaces */
+  --bg-canvas: #0D1117;
+  --bg-surface: #161B22;
+  --bg-muted: #1F2630;
+  --bg-nav: rgba(13, 17, 23, 0.94);
+  --bg-footer: #090C10;
+  --bg-row-hover: rgba(226, 232, 240, 0.05);
+
+  --border-hairline: rgba(226, 232, 240, 0.12);
+  --border-strong: rgba(226, 232, 240, 0.24);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  /* Unified Emerald Accent (same brand family across both themes) */
+  --accent: #10B981;
+  --accent-solid: #059669;
+  --accent-hover: #10B981;
+  --accent-ink: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-solid);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(5, 150, 105, 0.22);
+    color: inherit;
+  }
+}
+
+.card-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Clean print stylesheet exclusively for the Resume PDF sheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  body > *:not(#print-resume-portal) {
+    display: none !important;
+  }
+  #resume-modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  #resume-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
